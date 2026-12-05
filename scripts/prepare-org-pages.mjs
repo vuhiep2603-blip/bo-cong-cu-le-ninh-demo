@@ -13,10 +13,6 @@ const ALLOWED_ROOT_FILES = [
   'HUONG_DAN.html',
 ];
 
-const EXCLUDED_REL_PATHS = new Set([
-  'assets/dau_van_phong_can_tron.png',
-]);
-
 const FORBIDDEN_EXTS = new Set(['.key', '.pem', '.p12', '.exe', '.cab']);
 
 const SECRET_PATTERNS = [
@@ -45,10 +41,6 @@ function copyFilteredDir(srcDir, dstDir, relBase) {
   fs.mkdirSync(dstDir, { recursive: true });
   for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
     const rel = `${relBase}/${entry.name}`.replace(/\\/g, '/');
-    if (EXCLUDED_REL_PATHS.has(rel)) {
-      console.log(`EXCLUDED (security policy): ${rel}`);
-      continue;
-    }
     const ext = path.extname(entry.name).toLowerCase();
     if (FORBIDDEN_EXTS.has(ext)) {
       console.log(`EXCLUDED (forbidden extension): ${rel}`);
@@ -82,16 +74,17 @@ fs.writeFileSync(
     '',
     '## Quản trị & Bảo mật',
     '- Đồng bộ tự động 1 nguồn mã từ kho phát triển nguồn `vuhiep2603-blip/bo-cong-cu-le-ninh-demo` qua GitHub Actions miễn phí (0 đồng).',
-    '- Đã loại trừ hoàn toàn ảnh con dấu, chữ ký, dữ liệu nghiệp vụ nội bộ và thông tin xác thực khỏi kho công khai.',
+    '- Ảnh dấu treo của Lịch công tác được đóng gói làm tài nguyên công khai. Chỉ chèn dấu khi người dùng chọn lúc xuất PDF.',
     '',
   ].join('\n'),
   'utf8',
 );
 
 // Automated Security & Secret Guard on the final output bundle
-const leakedSeal = path.join(outDir, 'assets', 'dau_van_phong_can_tron.png');
-if (fs.existsSync(leakedSeal)) {
-  throw new Error('SECURITY BLOCK: assets/dau_van_phong_can_tron.png must not exist in public org bundle!');
+const scheduleSeal = path.join(outDir, 'assets', 'dau_van_phong_can_tron.png');
+const seal = fs.readFileSync(scheduleSeal);
+if (!seal.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) {
+  throw new Error('Ảnh dấu treo Lịch công tác phải là PNG hợp lệ.');
 }
 
 const TEXT_EXTS = new Set(['.html', '.css', '.js', '.mjs', '.json', '.md', '.txt', '.svg', '.yml', '.yaml']);
@@ -120,4 +113,4 @@ function scanDir(dir) {
 }
 
 scanDir(outDir);
-console.log(`PASS prepare-org-pages: clean bundle ready at ${outDir} (scanned ${scanned} text files, 0 secrets, seal excluded).`);
+console.log(`PASS prepare-org-pages: clean bundle ready at ${outDir} (scanned ${scanned} text files, 0 secrets, schedule seal included).`);

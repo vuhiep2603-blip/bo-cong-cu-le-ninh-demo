@@ -28,13 +28,8 @@ jobs:
       - name: Build clean public Pages bundle & run Secret Guard
         run: node scripts/prepare-org-pages.mjs dist-org-pages
 
-      - name: Verify excluded seal asset is absent
-        run: |
-          if [ -f dist-org-pages/assets/dau_van_phong_can_tron.png ]; then
-            echo "ERROR: Seal image found in public bundle!"
-            exit 1
-          fi
-          ls -la dist-org-pages
+      - name: Verify included schedule seal
+        run: cmp assets/dau_van_phong_can_tron.png dist-org-pages/assets/dau_van_phong_can_tron.png
 
       - name: Check ORG_PAGES_SYNC_TOKEN availability
         id: check_token
