@@ -1,4 +1,4 @@
-import {loadOriginalStamp} from './stamp.js';
+import {loadOriginalStamp,readStamp} from './stamp.js';
 import {unzipSync,zipSync,strFromU8,strToU8} from 'fflate';
 import {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,AlignmentType,VerticalAlign,WidthType,BorderStyle} from 'docx';
 import pdfMake from 'pdfmake/build/pdfmake.js';
@@ -79,7 +79,7 @@ async function preparePDF(){return fontsReady??=(async()=>{
 })().catch(e=>{fontsReady=null;throw e})}
 async function pdf(content,background){await preparePDF();return new Promise((resolve,reject)=>{try{pdfMake.createPdf({pageSize:'A4',pageMargins:[46,46,43,48],defaultStyle:{font:'LiberationSerif',fontSize:12.8,lineHeight:1.15},background,info:{title:'Tài liệu minh họa – Văn phòng Đảng ủy xã Lệ Ninh',author:'Le Ninh Demo'},content}).getBlob(resolve)}catch(e){reject(e)}})}
 export async function schedulePDF(raw,options={}){
-  const stamp=options.includeStamp===true?await loadOriginalStamp():null;
+  const stamp=options.includeStamp===true?await (options.stampFile?readStamp(options.stampFile):loadOriginalStamp()):null;
   const d=normalize(raw);
   const body=DAYS.map((day,i)=>{
     const am=sessionItems(d,i,'Sáng'),pm=sessionItems(d,i,'Chiều');
