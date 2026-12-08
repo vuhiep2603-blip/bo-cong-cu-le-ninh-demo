@@ -4,10 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Quản lý, theo dõi nhiệm vụ · Văn phòng Đảng uỷ xã Lệ Ninh</title>
-  <link rel="stylesheet" href="./assets/task-manager.css?v=4.4.1-tab-links-20261208">
+  <link rel="stylesheet" href="./assets/task-manager.css?v=embed-no-footer-20261208">
 </head>
 <body>
   <div class="tm-shell">
+    <div class="tm-open-direct">
+        <a
+          class="tm-u-btn tm-u-direct"
+          id="openDirectBtn"
+          href="https://script.google.com/macros/s/AKfycbzbqHR3SXHeGJLXijtgq73os-ETxnNYjRtsJ2x8ClXKkZ4fEDJFNJeNWxI9Fg2xdYG-/exec"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Mở trực tiếp Web App theo dõi nhiệm vụ trong tab mới"
+        >
+          <span aria-hidden="true">↗</span>
+          Mở Web App trực tiếp
+        </a>
+    </div>
     <main class="tm-stage">
       <div class="tm-loading-bar" id="tmLoadingBar" aria-hidden="true"></div>
       <div class="tm-banner-wrap">
@@ -22,19 +35,7 @@
           </div>
         </aside>
 
-        <aside class="tm-notice" id="embedHelpBanner" hidden>
-          <div class="tm-notice-body">
-            <strong>Hướng dẫn nhanh &amp; các thao tác nên mở trực tiếp (Tab mới):</strong>
-            <ul class="tm-notice-list">
-              <li><strong>Đăng nhập bằng Tên đăng nhập &amp; Mật khẩu</strong> (cán bộ Văn phòng và 18 phòng/đơn vị) hoạt động thuận tiện ngay trong khung hiển thị này. Các mục nội bộ như <em>Báo cáo, chốt kỳ</em>, <em>Kho Drive &amp; Trạm AI</em>, <em>Quản trị &amp; Nhân sự</em> (trong menu tên Admin) và <em>Công việc Văn phòng</em> chỉ hiển thị cho tài khoản có quyền.</li>
-              <li><strong>Đường link độc lập từng tab (<code>?tab=...</code>):</strong> Khi chuyển tab, địa chỉ trang GitHub Pages tự động cập nhật tham số <code>?tab=...</code>; bấm <strong>Chép link tab</strong> để gửi link mở đúng tab cho người khác.</li>
-              <li><strong>Đăng nhập Google (OAuth 2.0)</strong>, <strong>xem PDF Google Drive</strong>, <strong>tải tệp minh chứng</strong> hoặc <strong>xuất file Excel (.xlsx) / báo cáo</strong> có thể bị trình duyệt hạn chế cookie/pop-up bên thứ ba — khi cần hãy bấm <strong>Mở trực tiếp (Tab mới)</strong> trên thanh điều hướng dưới cùng.</li>
-            </ul>
-          </div>
-          <div class="tm-notice-actions">
-            <button class="tm-notice-close" id="closeHelpBtn" type="button" aria-label="Đóng hướng dẫn">×</button>
-          </div>
-        </aside>
+
       </div>
       <iframe
         id="taskManagerFrame"
@@ -55,58 +56,7 @@
       </noscript>
     </main>
 
-    <footer class="tm-footerbar" role="navigation" aria-label="Thanh điều hướng Bộ công cụ Văn phòng Đảng ủy">
-      <a
-        id="backHomeBtn"
-        class="tm-u-btn tm-u-home"
-        href="./index.html"
-        title="Về Bộ công cụ Văn phòng Đảng ủy"
-        aria-label="Về Bộ công cụ Văn phòng Đảng ủy"
-      >
-        <svg class="tm-u-ico" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3 10.5 12 3l9 7.5" />
-          <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" />
-        </svg>
-        <span>Trang chủ</span>
-      </a>
 
-      <div id="footerCreditText" class="tm-footer-credit">Một sản phẩm được phát triển bởi Văn phòng Đảng uỷ xã Lệ Ninh, tỉnh Quảng Trị</div>
-
-      <div class="tm-actions">
-        <button
-          class="tm-u-btn tm-u-copy"
-          id="copyTabLinkBtn"
-          type="button"
-          title="Sao chép đường link mở trực tiếp tab hiện tại"
-          aria-label="Sao chép đường link mở trực tiếp tab hiện tại"
-        >
-          <svg class="tm-u-ico" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-          </svg>
-          <span class="tm-lbl-full" id="copyTabLblFull">Chép link tab</span><span class="tm-lbl-short" id="copyTabLblShort">Link tab</span>
-        </button>
-        <a
-          class="tm-u-btn tm-u-direct"
-          id="openDirectBtn"
-          href="https://script.google.com/macros/s/AKfycbzbqHR3SXHeGJLXijtgq73os-ETxnNYjRtsJ2x8ClXKkZ4fEDJFNJeNWxI9Fg2xdYG-/exec"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Mở trực tiếp Web App theo dõi nhiệm vụ trong tab mới"
-        >
-          <span aria-hidden="true">↗</span>
-          <span class="tm-lbl-full">Mở trực tiếp (Tab mới)</span><span class="tm-lbl-short">Tab mới</span>
-        </a>
-        <button
-          class="tm-u-btn tm-u-icon"
-          id="toggleHelpBtn"
-          type="button"
-          aria-expanded="false"
-          aria-controls="embedHelpBanner"
-          title="Lưu ý đăng nhập, tải tệp và mở trực tiếp"
-        >?</button>
-      </div>
-    </footer>
   </div>
 
   <script>
@@ -180,17 +130,10 @@
       var frame = document.getElementById('taskManagerFrame');
       var loadingBar = document.getElementById('tmLoadingBar');
       var fallbackBanner = document.getElementById('embedFallbackBanner');
-      var helpBanner = document.getElementById('embedHelpBanner');
-      var toggleHelpBtn = document.getElementById('toggleHelpBtn');
-      var closeHelpBtn = document.getElementById('closeHelpBtn');
       var closeFallbackBtn = document.getElementById('closeFallbackBtn');
       var openDirectBtn = document.getElementById('openDirectBtn');
       var directFallbackLink = document.getElementById('directFallbackLink');
-      var copyTabLinkBtn = document.getElementById('copyTabLinkBtn');
-      var copyTabLblFull = document.getElementById('copyTabLblFull');
-      var copyTabLblShort = document.getElementById('copyTabLblShort');
       var loaded = false;
-      var copyFeedbackTimer = null;
 
       if (frame && frame.getAttribute('data-gas-base')) {
         GAS_BASE_URL = frame.getAttribute('data-gas-base');
@@ -263,9 +206,7 @@
         var directHref = buildDirectGasTabUrl(cleanTab);
         if (openDirectBtn) openDirectBtn.href = directHref;
         if (directFallbackLink) directFallbackLink.href = directHref;
-        if (copyTabLinkBtn) {
-          copyTabLinkBtn.title = 'Sao chép đường link mở trực tiếp tab "' + label + '" (?tab=' + cleanTab + ')';
-        }
+
         document.title = label + ' · Văn phòng Đảng uỷ xã Lệ Ninh';
       }
 
@@ -283,20 +224,7 @@
         }
       }
 
-      function flashCopyFeedback() {
-        if (!copyTabLinkBtn) return;
-        copyTabLinkBtn.classList.add('is-copied');
-        if (copyTabLblFull) copyTabLblFull.textContent = '✓ Đã chép link!';
-        if (copyTabLblShort) copyTabLblShort.textContent = '✓ Đã chép';
-        if (copyFeedbackTimer) window.clearTimeout(copyFeedbackTimer);
-        copyFeedbackTimer = window.setTimeout(function () {
-          copyTabLinkBtn.classList.remove('is-copied');
-          if (copyTabLblFull) copyTabLblFull.textContent = 'Chép link tab';
-          if (copyTabLblShort) copyTabLblShort.textContent = 'Link tab';
-        }, 2000);
-      }
-
-      function copyTextToClipboard(text, allowPromptFallback) {
+      function copyTextToClipboard(text) {
         function execFallback() {
           try {
             var ta = document.createElement('textarea');
@@ -317,23 +245,9 @@
         }
 
         if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-          navigator.clipboard.writeText(text)
-            .then(function () {
-              flashCopyFeedback();
-            })
-            .catch(function () {
-              if (execFallback()) {
-                flashCopyFeedback();
-              } else if (allowPromptFallback) {
-                window.prompt('Sao chép đường link mở trực tiếp tab hiện tại:', text);
-              }
-            });
-          return;
-        }
-        if (execFallback()) {
-          flashCopyFeedback();
-        } else if (allowPromptFallback) {
-          window.prompt('Sao chép đường link mở trực tiếp tab hiện tại:', text);
+          navigator.clipboard.writeText(text).catch(execFallback);
+        } else {
+          execFallback();
         }
       }
 
@@ -359,16 +273,9 @@
           applyActivePortalTab(msgTab, msgTitle, true);
         } else if (ev.data.type === 'COPY_TAB_LINK') {
           if (msgTab) applyActivePortalTab(msgTab, msgTitle, true);
-          copyTextToClipboard(buildPortalShareUrl(currentActiveTab), false);
+          copyTextToClipboard(buildPortalShareUrl(currentActiveTab));
         }
       });
-
-      if (copyTabLinkBtn) {
-        copyTabLinkBtn.addEventListener('click', function () {
-          applyActivePortalTab(currentActiveTab, '', true);
-          copyTextToClipboard(buildPortalShareUrl(currentActiveTab), true);
-        });
-      }
 
       window.addEventListener('popstate', function (ev) {
         var popTab = (ev && ev.state && normalizePortalTabSlug(ev.state.tab)) || readUrlTabParam();
@@ -402,19 +309,6 @@
         });
       }
 
-      if (toggleHelpBtn && helpBanner) {
-        toggleHelpBtn.addEventListener('click', function () {
-          var willShow = helpBanner.hidden;
-          helpBanner.hidden = !willShow;
-          toggleHelpBtn.setAttribute('aria-expanded', willShow ? 'true' : 'false');
-        });
-      }
-      if (closeHelpBtn && helpBanner && toggleHelpBtn) {
-        closeHelpBtn.addEventListener('click', function () {
-          helpBanner.hidden = true;
-          toggleHelpBtn.setAttribute('aria-expanded', 'false');
-        });
-      }
       if (closeFallbackBtn && fallbackBanner) {
         closeFallbackBtn.addEventListener('click', function () {
           fallbackBanner.hidden = true;
