@@ -53,46 +53,27 @@ try{
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`Home overflow at ${width}`);
   }
  });
- await check('task manager page embeds exact /exec URL, keeps home/direct controls and avoids double scrollbars',async()=>{
-  await page.route(TASK_MANAGER_EXEC_URL,route=>route.fulfill({status:200,contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="vi"><body style="margin:0;font-family:sans-serif;padding:16px"><h2>Mock Web App</h2></body></html>'}));
-  await page.setViewportSize({width:1440,height:900});
-  await page.goto(origin+prefix+'theo-doi-nhiem-vu.html');
-  const frameSrc=await page.locator('#taskManagerFrame').getAttribute('src');
-  assert.equal(frameSrc,TASK_MANAGER_EXEC_URL);
-  const directHref=await page.locator('#openDirectBtn').getAttribute('href');
-  assert.equal(directHref,TASK_MANAGER_EXEC_URL);
-  assert.equal(await page.locator('#openDirectBtn').getAttribute('target'),'_blank');
-  assert.equal(await page.locator('a[href="./index.html"]').count(),1);
-  assert.equal(await page.locator('.tm-topbar').count(),0);
-  assert.equal(await page.locator('#footerCreditText').innerText(),'Một sản phẩm được phát triển bởi Văn phòng Đảng uỷ xã Lệ Ninh, tỉnh Quảng Trị');
-  await page.locator('#toggleHelpBtn').click();
-  assert.equal(await page.locator('#embedHelpBanner').isHidden(),false);
-  await page.waitForTimeout(80);
-  await page.locator('#closeHelpBtn').click();
-  assert.equal(await page.locator('#embedHelpBanner').isHidden(),true);
-  for(const [width,height] of [[1440,900],[768,1024],[390,844],[320,740]]){
+ await check('task portal has no footer and keeps the same-tab direct link',async()=>{
+  await page.route(url=>url.href.startsWith(TASK_MANAGER_EXEC_URL),route=>route.fulfill({
+   contentType:'text/html; charset=utf-8',body:'<!doctype html><title>Web App giả lập</title>'
+  }));
+  const portal=origin+prefix+'theo-doi-nhiem-vu.html';
+  await page.goto(portal+'?tab=chi-tieu');
+  const frame=new URL(await page.locator('#taskManagerFrame').getAttribute('src'));
+  assert.equal(frame.origin+frame.pathname,TASK_MANAGER_EXEC_URL);
+  assert.equal(frame.searchParams.get('tab'),'party-kpi-targets');
+  assert.equal(frame.searchParams.get('host'),portal);
+  const direct=page.locator('#openDirectBtn');
+  assert.equal(await direct.getAttribute('href'),TASK_MANAGER_EXEC_URL+'?tab=party-kpi-targets');
+  assert.equal(await direct.getAttribute('target'),'_blank');
+  assert.equal(await page.locator('.tm-footerbar,#footerCreditText,#copyTabLinkBtn').count(),0);
+  for(const [width,height] of [[1440,900],[768,1024],[390,844],[320,740]]) {
    await page.setViewportSize({width,height});
-   const metrics=await page.evaluate(()=>{
-    const frameRect=document.getElementById('taskManagerFrame').getBoundingClientRect();
-    const bar=document.querySelector('.tm-footerbar');
-    const barRect=bar.getBoundingClientRect();
-    const creditRect=document.getElementById('footerCreditText').getBoundingClientRect();
-    const homeRect=document.getElementById('backHomeBtn').getBoundingClientRect();
-    const directRect=document.getElementById('openDirectBtn').getBoundingClientRect();
-    const controls=[document.getElementById('backHomeBtn'),...document.querySelectorAll('.tm-actions > *')].map(el=>{const r=el.getBoundingClientRect();return {text:el.textContent.trim(),left:r.left,right:r.right,width:r.width};});
-    return {sw:document.documentElement.scrollWidth,iw:innerWidth,sh:document.documentElement.scrollHeight,ih:innerHeight,frameTop:frameRect.top,barRight:barRect.right,barBottom:barRect.bottom,barHeight:barRect.height,homeRight:homeRect.right,creditLeft:creditRect.left,creditRight:creditRect.right,directLeft:directRect.left,controls};
-   });
-   assert.ok(metrics.sw<=metrics.iw+1,`Task page horizontal overflow at ${width}`);
-   assert.ok(metrics.sh<=metrics.ih+2,`Task page double scrollbar at ${width}x${height}`);
-   assert.ok(metrics.frameTop<=2,`Iframe should start at top without extra top banner at ${width}`);
-   assert.ok(metrics.barRight<=metrics.iw+1&&metrics.barBottom<=metrics.ih+2,`Footer bar clipped at ${width}: ${JSON.stringify(metrics)}`);
-   if(width>=768){
-    assert.ok(metrics.homeRight<=metrics.creditLeft+1&&metrics.creditRight<=metrics.directLeft+1,`Credit text not strictly between Home and Direct buttons at ${width}: ${JSON.stringify(metrics)}`);
-   }
-   for(const btn of metrics.controls){
-    assert.ok(btn.left>=0&&btn.right<=metrics.iw+1&&btn.width>0,`Footer bar control clipped at ${width}: ${JSON.stringify(btn)}`);
-   }
+   assert.ok(await direct.isVisible());
+   const box=await page.locator('#taskManagerFrame').boundingBox();
+   assert.ok(box.y<=40&&Math.abs(box.y+box.height-height)<2);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   }
  });
- assert.deepEqual(errors,[]);assert.ok(requests.every(r=>r.method==='GET'&&(r.url.startsWith(origin+'/')||r.url===TASK_MANAGER_EXEC_URL)),'No unexpected upload or external font request');await writeFile(resolve(out,'exports-browser-results.json'),JSON.stringify({checks,errors,requests},null,2));console.log(checks.length,'browser checks passed');
+ assert.deepEqual(errors,[]);assert.ok(requests.every(r=>r.method==='GET'&&(r.url.startsWith(origin+'/')||r.url.startsWith(TASK_MANAGER_EXEC_URL))),'No unexpected upload or external font request');await writeFile(resolve(out,'exports-browser-results.json'),JSON.stringify({checks,errors,requests},null,2));console.log(checks.length,'browser checks passed');
 }finally{await browser.close();server.close()}
