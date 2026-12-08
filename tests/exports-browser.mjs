@@ -53,7 +53,7 @@ try{
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`Home overflow at ${width}`);
   }
  });
- await check('task portal has no footer and keeps the same-tab direct link',async()=>{
+ await check('task portal fills viewport and offers fallback on frame error',async()=>{
   await page.route(url=>url.href.startsWith(TASK_MANAGER_EXEC_URL),route=>route.fulfill({
    contentType:'text/html; charset=utf-8',body:'<!doctype html><title>Web App giả lập</title>'
   }));
@@ -63,17 +63,21 @@ try{
   assert.equal(frame.origin+frame.pathname,TASK_MANAGER_EXEC_URL);
   assert.equal(frame.searchParams.get('tab'),'party-kpi-targets');
   assert.equal(frame.searchParams.get('host'),portal);
-  const direct=page.locator('#openDirectBtn');
+  const direct=page.locator('#directFallbackLink');
   assert.equal(await direct.getAttribute('href'),TASK_MANAGER_EXEC_URL+'?tab=party-kpi-targets');
   assert.equal(await direct.getAttribute('target'),'_blank');
-  assert.equal(await page.locator('.tm-footerbar,#footerCreditText,#copyTabLinkBtn').count(),0);
+  assert.equal(await page.locator('.tm-footerbar,.tm-open-direct').count(),0);
   for(const [width,height] of [[1440,900],[768,1024],[390,844],[320,740]]) {
    await page.setViewportSize({width,height});
-   assert.ok(await direct.isVisible());
+   assert.ok(await direct.isHidden());
    const box=await page.locator('#taskManagerFrame').boundingBox();
-   assert.ok(box.y<=40&&Math.abs(box.y+box.height-height)<2);
+   assert.ok(box.y<=1&&Math.abs(box.y+box.height-height)<2);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   }
+  await page.locator('#taskManagerFrame').dispatchEvent('error');
+  assert.ok(await direct.isVisible());
+  await page.locator('#closeFallbackBtn').click();
+  assert.ok(await direct.isHidden());
  });
  assert.deepEqual(errors,[]);assert.ok(requests.every(r=>r.method==='GET'&&(r.url.startsWith(origin+'/')||r.url.startsWith(TASK_MANAGER_EXEC_URL))),'No unexpected upload or external font request');await writeFile(resolve(out,'exports-browser-results.json'),JSON.stringify({checks,errors,requests},null,2));console.log(checks.length,'browser checks passed');
 }finally{await browser.close();server.close()}
