@@ -4,23 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Quản lý, theo dõi nhiệm vụ · Văn phòng Đảng uỷ xã Lệ Ninh</title>
-  <link rel="stylesheet" href="./assets/task-manager.css?v=embed-no-footer-20261208">
+  <link rel="stylesheet" href="./assets/task-manager.css?v=embed-full-height-20261208">
 </head>
 <body>
   <div class="tm-shell">
-    <div class="tm-open-direct">
-        <a
-          class="tm-u-btn tm-u-direct"
-          id="openDirectBtn"
-          href="https://script.google.com/macros/s/AKfycbzbqHR3SXHeGJLXijtgq73os-ETxnNYjRtsJ2x8ClXKkZ4fEDJFNJeNWxI9Fg2xdYG-/exec"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Mở trực tiếp Web App theo dõi nhiệm vụ trong tab mới"
-        >
-          <span aria-hidden="true">↗</span>
-          Mở Web App trực tiếp
-        </a>
-    </div>
     <main class="tm-stage">
       <div class="tm-loading-bar" id="tmLoadingBar" aria-hidden="true"></div>
       <div class="tm-banner-wrap">
@@ -131,7 +118,6 @@
       var loadingBar = document.getElementById('tmLoadingBar');
       var fallbackBanner = document.getElementById('embedFallbackBanner');
       var closeFallbackBtn = document.getElementById('closeFallbackBtn');
-      var openDirectBtn = document.getElementById('openDirectBtn');
       var directFallbackLink = document.getElementById('directFallbackLink');
       var loaded = false;
 
@@ -204,7 +190,6 @@
         var cleanTab = normalizePortalTabSlug(tabSlug) || 'party-dashboard';
         var label = customTitle || PORTAL_TAB_TITLES[cleanTab] || 'Quản lý, theo dõi nhiệm vụ';
         var directHref = buildDirectGasTabUrl(cleanTab);
-        if (openDirectBtn) openDirectBtn.href = directHref;
         if (directFallbackLink) directFallbackLink.href = directHref;
 
         document.title = label + ' · Văn phòng Đảng uỷ xã Lệ Ninh';
